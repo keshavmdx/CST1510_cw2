@@ -1,5 +1,11 @@
 .venv/
-.DS_Store
+.venv-1/
 __pycache__/
 .ipynb_checkpoints/
-.venv-1/
+.pytest_cache/
+.DS_Store
+.env
+DATA/app.db
+DATA/users.txt
+.streamlit/secrets.toml
+practice/
