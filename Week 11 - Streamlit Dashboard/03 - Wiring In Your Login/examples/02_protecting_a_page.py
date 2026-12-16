@@ -48,3 +48,16 @@ st.write("If you can see this, session_state.logged_in is True.")
 # 2. Click "Log out (demo)" and confirm st.stop() hides it again.
 # 3. Explain, in one sentence, what st.stop() actually does to the rest of
 #    the script.
+import streamlit as st
+from app_model.session import require_login
+
+if "logged_in" not in st.session_state:
+    st.session_state.logged_in = False
+
+if st.button("Toggle login"):
+    st.session_state.logged_in = not st.session_state.logged_in
+    st.rerun()
+
+require_login()
+st.title("Protected Dashboard")
+st.write("You are logged in and can see this dashboard.")
