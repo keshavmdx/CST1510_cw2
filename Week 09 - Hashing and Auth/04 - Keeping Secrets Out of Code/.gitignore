@@ -1,0 +1,8 @@
+*.db
+*.env
+.env
+.streamlit/secrets.toml
+__pycache__/
+users.txt
+.ipynb_checkpoints/
+venv/
