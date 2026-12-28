@@ -5,6 +5,7 @@ pages/2_Dashboard.py - Week 11: numbers and charts about the data.
 
 import streamlit as st
 
+from app_model.country_data import CountryData
 from app_model.db import connect_database
 from app_model.records import get_all_records
 from app_model.session import require_login
@@ -31,18 +32,19 @@ value = st.sidebar.selectbox("Measure (number column)", number_columns)
 # filter
 choices = sorted(df[category].dropna().unique())
 chosen = st.sidebar.multiselect(f"Show these {category} values", choices, default=choices)
-df = df[df[category].isin(chosen)].dropna(subset=[value])
+data = CountryData(df).filter(category, chosen, value)
+df = data.df
 
 if df.empty:
     st.warning("No rows match these filters.")
     st.stop()
 
 # headline numbers
-grouped_means = df.groupby(category)[value].mean()
-top_category = grouped_means.idxmax()
+grouped_means = data.group_means(category, value)
+top_category = data.top_group(category, value)
 
 c1, c2, c3, c4 = st.columns(4)
-c1.metric("Rows", len(df))
+c1.metric("Rows", data.count())
 c2.metric(f"Average {value}", round(df[value].mean(), 2))
 c3.metric(f"Highest {value}", df[value].max())
 c4.metric(f"Top {category} (avg)", str(top_category))
