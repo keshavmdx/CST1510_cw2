@@ -11,6 +11,15 @@ from app_model.schema import create_user_table
 from app_model.session import init_session, log_in, log_out
 from app_model.users import get_user, login_user, register_user
 
+# Online there is no app.db (it is not on GitHub), so build the records table once.
+from app_model.db import connect_database
+from app_model.records import load_csv
+
+_conn = connect_database()
+if not _conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'records'").fetchone():
+    load_csv(_conn, "DATA/raw.csv")
+_conn.close()
+
 st.set_page_config(page_title="CST1510 Data App", layout="wide")
 init_session()
 
